@@ -1,0 +1,416 @@
+/* ============================================================
+   FILE: style.css
+   FUNGSI: Mengatur tampilan seluruh halaman sistem stok barang
+   Cara kerja: Di-link dari setiap file PHP via tag <link>
+   ============================================================ */
+
+/* ── IMPORT FONT DARI GOOGLE FONTS ─────────────────────────
+   'Poppins' untuk judul (tebal, modern)
+   'Nunito' untuk teks biasa (bersih, mudah dibaca)
+   ---------------------------------------------------------- */
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Nunito:wght@400;500;600&display=swap");
+
+/* ── VARIABEL WARNA (CSS CUSTOM PROPERTIES) ────────────────
+   Mendefinisikan palet warna di satu tempat agar mudah diubah
+   Cukup ubah nilai di sini, seluruh halaman ikut berubah
+   ---------------------------------------------------------- */
+:root {
+  --biru-tua: #1a237e; /* warna utama header & tombol */
+  --biru-muda: #3949ab; /* warna hover tombol */
+  --biru-terang: #e8eaf6; /* warna background header tabel */
+  --hijau: #2e7d32; /* warna tombol tambah & notif sukses */
+  --hijau-hover: #1b5e20;
+  --merah: #c62828; /* warna tombol hapus */
+  --merah-hover: #8b0000;
+  --oranye: #e65100; /* warna notif hapus gagal */
+  --abu: #f5f5f5; /* warna background baris tabel genap */
+  --putih: #ffffff;
+  --teks-gelap: #212121;
+  --border: #c5cae9;
+  --shadow: 0 4px 16px rgba(26, 35, 126, 0.1);
+}
+
+/* ── RESET & PENGATURAN DASAR ───────────────────────────── */
+* {
+  /* box-sizing: border-box → padding dan border tidak menambah lebar elemen */
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  /* Font utama halaman */
+  font-family: "Nunito", sans-serif;
+  font-size: 15px;
+  color: var(--teks-gelap);
+
+  /* Warna background halaman */
+  background-color: #ede7f6;
+
+  /* Padding agar konten tidak menempel di tepi browser */
+  padding: 30px 20px;
+}
+
+/* ── CONTAINER UTAMA ────────────────────────────────────── */
+/* Membungkus seluruh konten agar tidak terlalu lebar di layar besar */
+.container {
+  max-width: 1100px; /* lebar maksimal konten */
+  margin: 0 auto; /* otomatis center di tengah halaman */
+  background: var(--putih);
+  border-radius: 14px;
+  padding: 32px 36px;
+  box-shadow: var(--shadow);
+}
+
+/* ── JUDUL HALAMAN (h2) ─────────────────────────────────── */
+h2 {
+  font-family: "Poppins", sans-serif;
+  font-size: 1.7rem;
+  color: var(--biru-tua);
+  margin-bottom: 20px;
+
+  /* Garis bawah dekoratif */
+  border-bottom: 3px solid var(--biru-tua);
+  padding-bottom: 10px;
+}
+
+/* ── NOTIFIKASI PESAN ───────────────────────────────────── */
+/* Pesan sukses/gagal yang muncul setelah aksi CRUD */
+.notif {
+  padding: 10px 16px;
+  border-radius: 8px;
+  margin-bottom: 16px;
+  font-weight: 600;
+  font-size: 14px;
+}
+.notif.sukses {
+  background: #e8f5e9;
+  color: var(--hijau);
+  border-left: 4px solid var(--hijau);
+}
+.notif.info {
+  background: #e3f2fd;
+  color: #1565c0;
+  border-left: 4px solid #1565c0;
+}
+.notif.hapus {
+  background: #ffebee;
+  color: var(--merah);
+  border-left: 4px solid var(--merah);
+}
+.notif.gagal {
+  background: #fff3e0;
+  color: var(--oranye);
+  border-left: 4px solid var(--oranye);
+}
+
+/* ── AREA SEARCH + PRINT ────────────────────────────────── */
+/* Menempatkan form search dan tombol print sejajar (flex) */
+.bar-atas {
+  display: flex; /* susun elemen secara horizontal */
+  align-items: center; /* rata tengah secara vertikal */
+  gap: 10px; /* jarak antar elemen */
+  margin-bottom: 24px;
+  flex-wrap: wrap; /* agar tidak overflow di layar kecil */
+}
+
+/* ── INPUT & SELECT ─────────────────────────────────────── */
+input[type="text"],
+input[type="number"],
+select {
+  padding: 9px 14px;
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  font-family: "Nunito", sans-serif;
+  font-size: 14px;
+  color: var(--teks-gelap);
+  background: var(--putih);
+  outline: none; /* hilangkan outline default browser */
+  transition: border-color 0.2s;
+}
+
+/* Efek saat input difokus (diklik) */
+input[type="text"]:focus,
+input[type="number"]:focus,
+select:focus {
+  border-color: var(--biru-tua);
+  box-shadow: 0 0 0 3px rgba(57, 73, 171, 0.12);
+}
+
+/* Input search lebih lebar */
+input[name="keyword"] {
+  width: 260px;
+}
+
+/* ── TOMBOL (BUTTON) ────────────────────────────────────── */
+button {
+  padding: 9px 20px;
+  border: none;
+  border-radius: 8px;
+  font-family: "Nunito", sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer; /* kursor jadi pointer saat hover */
+  transition:
+    background 0.2s,
+    transform 0.1s;
+}
+
+/* Efek saat tombol ditekan */
+button:active {
+  transform: scale(0.97);
+}
+
+/* Tombol Search — warna biru */
+button[type="submit"] {
+  background: var(--biru-tua);
+  color: var(--putih);
+}
+button[type="submit"]:hover {
+  background: var(--biru-muda);
+}
+
+/* Tombol Tambah Data — warna hijau */
+button[name="submit"] {
+  background: var(--hijau);
+  color: var(--putih);
+  margin-top: 4px;
+}
+button[name="submit"]:hover {
+  background: var(--hijau-hover);
+}
+
+/* Tombol Update di edit.php — warna biru */
+button[name="update"] {
+  background: var(--biru-tua);
+  color: var(--putih);
+}
+button[name="update"]:hover {
+  background: var(--biru-muda);
+}
+
+/* Tombol Print — warna abu gelap */
+.btn-print {
+  background: #37474f;
+  color: var(--putih);
+  padding: 9px 18px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  transition: background 0.2s;
+}
+.btn-print:hover {
+  background: #263238;
+}
+
+/* Tombol Batal di edit.php */
+a button[type="button"] {
+  background: #757575;
+  color: var(--putih);
+  margin-left: 8px;
+}
+a button[type="button"]:hover {
+  background: #424242;
+}
+
+/* ── FORM TAMBAH DATA ───────────────────────────────────── */
+.form-tambah {
+  background: var(--biru-terang);
+  border-radius: 10px;
+  padding: 20px 24px;
+  margin-bottom: 28px;
+  display: grid; /* layout grid 2 kolom */
+  grid-template-columns: 1fr 1fr;
+  gap: 14px 24px;
+  align-items: end;
+}
+
+/* Label teks di dalam form */
+.form-tambah label {
+  font-weight: 600;
+  font-size: 13px;
+  color: var(--biru-tua);
+  display: block;
+  margin-bottom: 4px;
+}
+
+/* Kelompok satu field (label + input) */
+.form-group {
+  display: flex;
+  flex-direction: column; /* label di atas, input di bawah */
+}
+
+/* Tombol tambah span full 2 kolom */
+.form-tambah .full-width {
+  grid-column: 1 / -1; /* span dari kolom pertama sampai terakhir */
+}
+
+/* ── TABEL DATA ─────────────────────────────────────────── */
+table {
+  width: 100%;
+  border-collapse: collapse; /* hilangkan celah antar border sel */
+  margin-top: 8px;
+  font-size: 14px;
+}
+
+/* Header tabel (baris th) */
+thead tr {
+  background: var(--biru-tua);
+  color: var(--putih);
+}
+
+th {
+  padding: 12px 14px;
+  text-align: left;
+  font-family: "Poppins", sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+}
+
+/* Sel data tabel */
+td {
+  padding: 11px 14px;
+  border-bottom: 1px solid #e0e0e0;
+  vertical-align: middle;
+}
+
+/* Warna baris selang-seling (zebra striping) agar mudah dibaca */
+tbody tr:nth-child(even) {
+  background: var(--abu);
+}
+
+/* Efek hover pada baris tabel */
+tbody tr:hover {
+  background: var(--biru-terang);
+  transition: background 0.15s;
+}
+
+/* ── TOMBOL AKSI DI TABEL (Edit & Hapus) ───────────────── */
+/* Menggunakan tag <a> yang diberi class */
+td a {
+  text-decoration: none; /* hilangkan garis bawah link */
+  padding: 5px 12px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  display: inline-block;
+  transition: background 0.2s;
+}
+
+/* Tombol Edit — biru */
+td a.btn-edit {
+  background: var(--biru-tua);
+  color: var(--putih);
+}
+td a.btn-edit:hover {
+  background: var(--biru-muda);
+}
+
+/* Tombol Hapus — merah */
+td a.btn-hapus {
+  background: var(--merah);
+  color: var(--putih);
+  margin-left: 4px;
+}
+td a.btn-hapus:hover {
+  background: var(--merah-hover);
+}
+
+/* ── HALAMAN EDIT ───────────────────────────────────────── */
+.form-edit {
+  background: var(--biru-terang);
+  border-radius: 10px;
+  padding: 24px 28px;
+  max-width: 500px;
+}
+
+.form-edit label {
+  font-weight: 600;
+  font-size: 13px;
+  color: var(--biru-tua);
+  display: block;
+  margin-bottom: 5px;
+  margin-top: 14px;
+}
+
+.form-edit input,
+.form-edit select {
+  width: 100%;
+}
+
+/* ── PENGATURAN CETAK (PRINT) ───────────────────────────── */
+/* @media print → CSS ini hanya aktif saat halaman dicetak / Ctrl+P */
+@media print {
+  th:nth-child(6),
+  td:nth-child(6) {
+    display: none; /* sembunyikan kolom Aksi saat print */
+  }
+
+  /* Sembunyikan elemen yang tidak perlu dicetak */
+  form,           /* sembunyikan semua form (tambah & search) */
+    .btn-print,     /* sembunyikan tombol print itu sendiri */
+    .bar-atas,      /* sembunyikan area search+print */
+    td a,           /* sembunyikan tombol Edit & Hapus di tabel */
+    .notif          /* sembunyikan notifikasi */ {
+    display: none !important;
+  }
+
+  /* Hapus background warna-warni agar tidak boros tinta */
+  body {
+    background: white;
+    padding: 0;
+    font-size: 12px;
+  }
+
+  /* Judul tetap tampil saat print */
+  h2 {
+    font-size: 16px;
+    margin-bottom: 12px;
+  }
+
+  /* Tabel tampil dengan border hitam agar jelas saat dicetak */
+  table {
+    border-collapse: collapse;
+    width: 100%;
+  }
+
+  th,
+  td {
+    border: 1px solid #333;
+    padding: 6px 10px;
+    color: #000;
+    background: white !important; /* paksa background putih */
+  }
+
+  thead tr {
+    background: #ddd !important;
+    color: #000 !important;
+  }
+}
+
+/* ── RESPONSIVE (LAYAR KECIL / HP) ─────────────────────── */
+/* @media → CSS ini aktif saat lebar layar <= 768px (tablet/HP) */
+@media (max-width: 768px) {
+  body {
+    padding: 16px 10px;
+  }
+
+  /* Form tambah jadi 1 kolom di layar kecil */
+  .form-tambah {
+    grid-template-columns: 1fr;
+  }
+
+  /* Input search lebih kecil */
+  input[name="keyword"] {
+    width: 180px;
+  }
+
+  /* Tabel bisa di-scroll horizontal jika terlalu lebar */
+  table {
+    display: block;
+    overflow-x: auto;
+  }
+}
